@@ -8,25 +8,25 @@ jobs:
       permissions:
         pull-requests: write
       steps:
-        - uses: actions/checkout@v4
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
           with:
             fetch-depth: 0
         - name: Setup PHP
-          uses: shivammathur/setup-php@v2
+          uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
           with:
             php-version: '8.3'
             tools: box
-        - uses: ramsey/composer-install@v3
+        - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         - name: Build PHAR
           run: box compile
-        - uses: actions/upload-artifact@v4
+        - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
           id: artifact-upload
           with:
             name: amcephp.phar
             path: build/acmephp.phar
             if-no-files-found: error
             overwrite: true
-        - uses: mshick/add-pr-comment@v2
+        - uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3.12.0
           with:
             message: |
               We have created a phar file for testing, find it here: ${{ steps.artifact-upload.outputs.artifact-url }}
