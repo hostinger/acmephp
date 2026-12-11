@@ -1,4 +1,4 @@
-FROM alpine:edge
+FROM alpine:3.21
 ADD acmephp.phar /srv/bin/acme
 RUN apk add --no-cache \
     php83 \
@@ -16,6 +16,7 @@ RUN apk add --no-cache \
     php83-phar \
     php83-curl \
     php83-fileinfo \
+    php83-iconv \
     php83-sodium \
     ca-certificates
 
