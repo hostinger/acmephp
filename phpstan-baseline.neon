@@ -66,7 +66,7 @@ parameters:
 			path: src/Cli/Command/RunCommand.php
 
 		-
-			message: "#^Call to an undefined method Symfony\\\\Component\\\\Config\\\\Definition\\\\Builder\\\\TreeBuilder\\:\\:root\\(\\)\\.$#"
+			message: "#^Call to an undefined method Symfony\\\\Component\\\\Config\\\\Definition\\\\Builder\\\\TreeBuilder(<string>)?\\:\\:root\\(\\)\\.$#"
 			count: 5
 			path: src/Cli/Configuration/DomainConfiguration.php
 
