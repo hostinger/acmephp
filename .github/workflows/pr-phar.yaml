@@ -4,7 +4,7 @@ on:
 jobs:
     create_phar:
       name: Create phar
-      runs-on: ubuntu-latest
+      runs-on: github-public-c2-m8
       permissions:
         pull-requests: write
       steps:

@@ -9,7 +9,7 @@ on:
 jobs:
     php-cs:
         name: PHP-CS-Fixer
-        runs-on: ubuntu-latest
+        runs-on: github-public-c2-m8
         steps:
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
@@ -25,7 +25,7 @@ jobs:
 
     test_docker_build:
       name: Build container
-      runs-on: ubuntu-latest
+      runs-on: github-public-c2-m8
       steps:
         - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
           with:
@@ -58,7 +58,7 @@ jobs:
           run: docker run --rm ghcr.io/${{ github.repository }}/acmephp:master-${{ github.sha }}
     phpstan:
         name: PHPStan
-        runs-on: ubuntu-latest
+        runs-on: github-public-c2-m8
         steps:
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
@@ -75,7 +75,7 @@ jobs:
 
     ci:
         name: Test PHP ${{ matrix.php-version }} ${{ matrix.pebble_mode }} ${{ matrix.name }}
-        runs-on: ubuntu-latest
+        runs-on: github-public-c2-m8
         strategy:
             fail-fast: false
             matrix:
