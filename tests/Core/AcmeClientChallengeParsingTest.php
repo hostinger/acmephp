@@ -2,6 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of the Acme PHP project.
+ *
+ * (c) Titouan Galopin <galopintitouan@gmail.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace Tests\AcmePhp\Core;
 
 use AcmePhp\Core\AcmeClient;
@@ -9,7 +18,6 @@ use AcmePhp\Core\Http\Base64SafeEncoder;
 use AcmePhp\Core\Http\SecureHttpClient;
 use AcmePhp\Core\Protocol\AuthorizationChallenge;
 use AcmePhp\Core\Protocol\CertificateOrder;
-use LogicException;
 use PHPUnit\Framework\TestCase;
 
 class AcmeClientChallengeParsingTest extends TestCase
@@ -79,7 +87,7 @@ class AcmeClientChallengeParsingTest extends TestCase
                     ];
             }
 
-            throw new LogicException('Unexpected request to '.$endpoint);
+            throw new \LogicException('Unexpected request to '.$endpoint);
         });
 
         return $httpClient;
