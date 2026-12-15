@@ -10,7 +10,7 @@ on:
 
 jobs:
   gitsplit:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     steps:
       - name: checkout
         run: git clone https://github.com/acmephp/acmephp /home/runner/work/acmephp/acmephp && cd /home/runner/work/acmephp/acmephp
